@@ -1,0 +1,24 @@
+{
+  "components/ServiceHero.tsx -> ./HeroVisualLottie": {
+    "id": 1605,
+    "files": [
+      "static/chunks/605.e6b9cff3e094a8b9.js"
+    ]
+  },
+  "components/ServiceHero.tsx -> ./HeroVisualR3F": {
+    "id": 1827,
+    "files": [
+      "static/chunks/b536a0f1.0f898456fa240614.js",
+      "static/chunks/806.182591a857615a10.js",
+      "static/chunks/827.7ad190143a141181.js"
+    ]
+  },
+  "node_modules/@react-three/drei/core/VideoTexture.js -> hls.js": {
+    "id": null,
+    "files": []
+  },
+  "node_modules/@react-three/drei/web/FaceLandmarker.js -> @mediapipe/tasks-vision": {
+    "id": null,
+    "files": []
+  }
+}

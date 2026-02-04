@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "id": "web",
+      "position": [-1.8, 0.8, -0.5],
+      "label": "Web Development",
+      "color": "#3b82f6",
+      "description": "Custom responsive websites"
+    },
+    {
+      "id": "seo",
+      "position": [1.6, 0.6, 0.3],
+      "label": "SEO Services",
+      "color": "#8b5cf6",
+      "description": "Rank higher on Google"
+    },
+    {
+      "id": "ai",
+      "position": [-1.2, -0.9, 0.8],
+      "label": "AI Automation",
+      "color": "#ec4899",
+      "description": "Intelligent workflow automation"
+    },
+    {
+      "id": "mobile",
+      "position": [1.4, -0.7, -0.6],
+      "label": "Mobile Apps",
+      "color": "#06b6d4",
+      "description": "iOS & Android development"
+    },
+    {
+      "id": "design",
+      "position": [0, 1.5, -0.3],
+      "label": "UI/UX Design",
+      "color": "#a855f7",
+      "description": "Beautiful user experiences"
+    },
+    {
+      "id": "cloud",
+      "position": [-1.5, -0.2, -1],
+      "label": "Cloud Services",
+      "color": "#6366f1",
+      "description": "Scalable infrastructure"
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "lastUpdated": "2025-11-18",
+    "description": "3D hero scene node configuration for Ready2UP UAE corporate website"
+  }
+}

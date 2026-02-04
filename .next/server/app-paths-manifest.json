@@ -1,0 +1,17 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/features/page": "app/features/page.js",
+  "/support/page": "app/support/page.js",
+  "/page": "app/page.js",
+  "/pricing/page": "app/pricing/page.js",
+  "/services/page": "app/services/page.js",
+  "/why-us/page": "app/why-us/page.js",
+  "/arabic/services/page": "app/arabic/services/page.js",
+  "/arabic/support/page": "app/arabic/support/page.js",
+  "/arabic/page": "app/arabic/page.js",
+  "/arabic/why-us/page": "app/arabic/why-us/page.js",
+  "/arabic/pricing/page": "app/arabic/pricing/page.js",
+  "/arabic/features/page": "app/arabic/features/page.js",
+  "/arabic/contact/page": "app/arabic/contact/page.js"
+}

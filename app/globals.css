@@ -1,0 +1,611 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  --font-arabic: 'Cairo', 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* RTL Support */
+html[dir="rtl"] {
+  direction: rtl;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-arabic);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--scroll-offset);
+}
+
+/* ========================================
+   HEADER & SPACING TOKENS
+   ======================================== */
+:root {
+  /* Header component dimensions */
+  /* Fixed header: py-5 (40px) + h-20 (80px) = 120px total */
+  /* Scrolled header: py-2 (8px) + h-16 (64px) = 72px total */
+  --header-height-desktop: 120px;
+  --header-height-desktop-scrolled: 72px;
+  --header-height-tablet: 104px;
+  --header-height-mobile: 96px;
+
+  /* Hero spacing tokens - breathing space below header */
+  --hero-spacing-2xl: 96px;         /* Extra extra large */
+  --hero-spacing-xl: 80px;          /* Extra large */
+  --hero-spacing-lg: 64px;          /* Large (desktop default) */
+  --hero-spacing-md: 48px;          /* Medium (tablet) */
+  --hero-spacing-sm: 40px;          /* Small (mobile) */
+  --hero-spacing-xs: 32px;          /* Extra small */
+
+  /* Hero offsets (header height + breathing space) */
+  --hero-offset-desktop: calc(var(--header-height-desktop) + var(--hero-spacing-lg));   /* 120px + 64px = 184px */
+  --hero-offset-tablet: calc(var(--header-height-tablet) + var(--hero-spacing-md));     /* 104px + 48px = 152px */
+  --hero-offset-mobile: calc(var(--header-height-mobile) + var(--hero-spacing-sm));     /* 96px + 40px = 136px */
+
+  /* Header backdrop opacity */
+  --header-backdrop-opacity-over-hero: 0.85;
+  --header-backdrop-opacity-scrolled: 0.98;
+
+  /* Scroll offset for anchor links */
+  --scroll-offset: var(--header-height-desktop);
+
+  /* RTL-specific adjustments (can be overridden) */
+  --rtl-spacing-multiplier: 1;
+
+  /* ========================================
+     MOTION TOKENS & ANIMATION SYSTEM
+     ======================================== */
+  /* Duration tokens */
+  --m-instant: 80ms;
+  --m-fast: 120ms;
+  --m-base: 220ms;
+  --m-slow: 400ms;
+  --m-long: 700ms;
+  --m-extra-long: 1000ms;
+
+  /* Easing tokens - cubic bezier functions */
+  --e-ease: cubic-bezier(0.22, 0.9, 0.26, 1);       /* Smooth ease for general use */
+  --e-soft: cubic-bezier(0.3, 0.1, 0.25, 1);        /* Soft ease for subtle movements */
+  --e-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Bounce effect */
+  --e-spring: cubic-bezier(0.34, 1.56, 0.64, 1);    /* Spring-like effect */
+  --e-sharp: cubic-bezier(0.4, 0, 0.2, 1);          /* Material design sharp */
+
+  /* Scale tokens */
+  --scale-hover: 1.02;
+  --scale-hover-large: 1.05;
+  --scale-press: 0.98;
+  --scale-press-small: 0.96;
+  --scale-float: 1.01;
+
+  /* Shadow tokens for elevation */
+  --shadow-soft: 0 6px 18px rgba(11, 12, 30, 0.06);
+  --shadow-medium: 0 12px 24px rgba(11, 12, 30, 0.08);
+  --shadow-strong: 0 20px 40px rgba(11, 12, 30, 0.12);
+  --shadow-intense: 0 30px 60px rgba(11, 12, 30, 0.15);
+
+  /* Glow effects */
+  --glow-primary: 0 0 20px rgba(99, 102, 241, 0.4);
+  --glow-accent: 0 0 20px rgba(168, 85, 247, 0.4);
+  --glow-success: 0 0 20px rgba(34, 197, 94, 0.4);
+
+  /* Transform tokens */
+  --translate-y-hover: -6px;
+  --translate-y-hover-large: -10px;
+  --translate-y-float: -8px;
+
+  /* Blur tokens */
+  --blur-glass: blur(12px);
+  --blur-glass-heavy: blur(20px);
+  --blur-backdrop: blur(6px);
+
+  /* Stagger delays */
+  --stagger-xs: 0.04s;
+  --stagger-sm: 0.06s;
+  --stagger-md: 0.08s;
+  --stagger-lg: 0.12s;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3b82f6;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+
+/* Utility classes */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .gradient-bg {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+
+  .gradient-primary {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  }
+
+  /* ========================================
+     MOTION & ANIMATION UTILITIES
+     ======================================== */
+
+  /* Hardware acceleration for smooth animations */
+  .will-animate {
+    will-change: transform, opacity;
+  }
+
+  .gpu-accelerate {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+
+  /* Hover lift effect for cards/buttons */
+  .hover-lift {
+    transition: transform var(--m-base) var(--e-ease),
+                box-shadow var(--m-base) var(--e-ease);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(var(--translate-y-hover));
+    box-shadow: var(--shadow-strong);
+  }
+
+  /* Hover scale effect */
+  .hover-scale {
+    transition: transform var(--m-base) var(--e-ease);
+  }
+
+  .hover-scale:hover {
+    transform: scale(var(--scale-hover));
+  }
+
+  /* Press/tap effect */
+  .tap-scale:active {
+    transform: scale(var(--scale-press));
+    transition: transform var(--m-fast) var(--e-sharp);
+  }
+
+  /* Floating animation */
+  .float-animation {
+    animation: float-smooth 4s ease-in-out infinite;
+  }
+
+  @keyframes float-smooth {
+    0%, 100% {
+      transform: translateY(0) translateZ(0);
+    }
+    50% {
+      transform: translateY(var(--translate-y-float)) translateZ(0);
+    }
+  }
+
+  /* Pulse glow effect */
+  .pulse-glow {
+    animation: pulse-glow-anim 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow-anim {
+    0%, 100% {
+      box-shadow: var(--shadow-soft);
+      opacity: 1;
+    }
+    50% {
+      box-shadow: var(--glow-primary);
+      opacity: 0.9;
+    }
+  }
+
+  /* Fade in animations */
+  .fade-in {
+    animation: fadeInUp var(--m-slow) var(--e-ease) forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Slide in from sides */
+  .slide-in-left {
+    animation: slideInLeft var(--m-slow) var(--e-ease) forwards;
+  }
+
+  .slide-in-right {
+    animation: slideInRight var(--m-slow) var(--e-ease) forwards;
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Scale in animation */
+  .scale-in {
+    animation: scaleIn var(--m-base) var(--e-spring) forwards;
+    opacity: 0;
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* ========================================
+     SCROLL MARGIN FOR ANCHOR LINKS
+     ======================================== */
+  section,
+  section[id],
+  .section-anchor,
+  h1[id],
+  h2[id] {
+    scroll-margin-top: calc(var(--scroll-offset) + 12px);
+  }
+
+  /* RTL scroll margins (same as LTR) */
+  :root[dir="rtl"] section,
+  :root[dir="rtl"] section[id],
+  :root[dir="rtl"] .section-anchor {
+    scroll-margin-top: calc(var(--scroll-offset) + 12px);
+  }
+
+  /* ========================================
+     HERO SECTION SPACING
+     ======================================== */
+  /* Hero sections - responsive padding based on breakpoint */
+  .hero-section {
+    padding-top: var(--hero-offset-desktop);
+    margin-top: 0;
+    position: relative;
+    /* Ensure background extends behind header */
+    min-height: 100vh;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-section {
+      padding-top: var(--hero-offset-tablet);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero-section {
+      padding-top: var(--hero-offset-mobile);
+    }
+  }
+
+  /* Hero section with seamless header background */
+  .hero-section-seamless {
+    padding-top: var(--hero-offset-desktop);
+    margin-top: calc(-1 * var(--header-height-desktop));
+    /* Background extends behind fixed header */
+    padding-bottom: 8rem;
+    position: relative;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-section-seamless {
+      padding-top: var(--hero-offset-tablet);
+      margin-top: calc(-1 * var(--header-height-tablet));
+      padding-bottom: 6rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero-section-seamless {
+      padding-top: var(--hero-offset-mobile);
+      margin-top: calc(-1 * var(--header-height-mobile));
+      padding-bottom: 4rem;
+    }
+  }
+
+  /* Compact hero sections (for sub-pages) */
+  .hero-section-compact {
+    padding-top: calc(var(--header-height-desktop) + var(--hero-spacing-md));
+    padding-bottom: 4rem;
+    position: relative;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-section-compact {
+      padding-top: calc(var(--header-height-tablet) + var(--hero-spacing-sm));
+      padding-bottom: 3rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero-section-compact {
+      padding-top: calc(var(--header-height-mobile) + var(--hero-spacing-xs));
+      padding-bottom: 2rem;
+    }
+  }
+
+  /* Manual hero offset classes for fine control */
+  .hero-offset-desktop {
+    padding-top: var(--hero-offset-desktop);
+  }
+
+  .hero-offset-tablet {
+    padding-top: var(--hero-offset-tablet);
+  }
+
+  .hero-offset-mobile {
+    padding-top: var(--hero-offset-mobile);
+  }
+
+  /* Spacing utilities */
+  .spacing-hero-lg {
+    padding-top: var(--hero-spacing-lg);
+  }
+
+  .spacing-hero-md {
+    padding-top: var(--hero-spacing-md);
+  }
+
+  .spacing-hero-sm {
+    padding-top: var(--hero-spacing-sm);
+  }
+
+  /* RTL-safe hero spacing */
+  :root[dir="rtl"] .hero-section,
+  :root[dir="rtl"] .hero-section-seamless,
+  :root[dir="rtl"] .hero-section-compact {
+    /* Spacing remains the same in RTL */
+  }
+
+  /* ========================================
+     RTL SUPPORT UTILITIES
+     ======================================== */
+  /* RTL text alignment */
+  :root[dir="rtl"] .text-left {
+    text-align: right;
+  }
+
+  :root[dir="rtl"] .text-right {
+    text-align: left;
+  }
+
+  /* RTL flex direction reversal */
+  :root[dir="rtl"] .flex-row {
+    flex-direction: row-reverse;
+  }
+
+  /* RTL icon flipping (arrows, etc.) */
+  :root[dir="rtl"] .icon-arrow,
+  :root[dir="rtl"] .rtl-flip {
+    transform: scaleX(-1);
+  }
+
+  /* RTL padding/margin helpers */
+  :root[dir="rtl"] .pl-4 {
+    padding-left: 0;
+    padding-right: 1rem;
+  }
+
+  :root[dir="rtl"] .pr-4 {
+    padding-right: 0;
+    padding-left: 1rem;
+  }
+
+  /* Arabic typography scaling (1.03x for better legibility) */
+  :root[dir="rtl"] body {
+    font-size: 103%;
+    letter-spacing: 0.01em;
+  }
+
+  /* ========================================
+     BACKDROP FILTER FALLBACK
+     ======================================== */
+  @supports not (backdrop-filter: blur(12px)) {
+    .backdrop-blur-sm {
+      background-color: rgba(255, 255, 255, 0.8) !important;
+    }
+
+    .backdrop-blur-md {
+      background-color: rgba(255, 255, 255, 0.85) !important;
+    }
+
+    .backdrop-blur-lg {
+      background-color: rgba(255, 255, 255, 0.9) !important;
+    }
+
+    .backdrop-blur-xl {
+      background-color: rgba(255, 255, 255, 0.95) !important;
+    }
+  }
+}
+
+/* Animation classes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* ========================================
+   REDUCED MOTION SUPPORT (Accessibility)
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Allow simple opacity transitions */
+  .allow-opacity-transition {
+    animation-duration: 0ms !important;
+    transition: opacity var(--m-fast) ease !important;
+  }
+
+  /* Disable floating animations */
+  .float-animation,
+  .pulse-glow {
+    animation: none !important;
+  }
+}
+
+/* Manual reduced motion control via data attribute */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+html[data-motion="reduced"] .float-animation,
+html[data-motion="reduced"] .pulse-glow {
+  animation: none !important;
+}
+
+/* Container max widths */
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .container {
+    max-width: 1536px;
+  }
+}
+
+/* Prose styles for blog content */
+.prose h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 1.5rem;
+  color: #111827;
+}
+
+.prose h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.prose p {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+  color: #4b5563;
+}
+
+.prose ul,
+.prose ol {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.prose li {
+  margin-bottom: 0.5rem;
+  color: #4b5563;
+}

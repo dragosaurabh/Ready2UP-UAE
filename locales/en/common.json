@@ -1,0 +1,258 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "features": "Features",
+    "whyUs": "Why Us",
+    "pricing": "Pricing",
+    "support": "Support",
+    "contact": "Contact"
+  },
+  "cta": {
+    "getWebsite": "Get Website @ 999 AED",
+    "getStarted": "Get Started",
+    "getQuote": "Get a Quote",
+    "requestQuote": "Request Quote",
+    "contactUs": "Contact Us",
+    "learnMore": "Learn More",
+    "viewProjects": "View Projects",
+    "readMore": "Read More",
+    "subscribe": "Subscribe",
+    "send": "Send Message"
+  },
+  "offer": {
+    "badge": "UAE Special Offer",
+    "title": "Website Starting at Just 999 AED",
+    "subtitle": "Limited Time Offer for UAE Businesses",
+    "description": "Get a professional, mobile-responsive website starting at only 999 AED. Perfect for startups and small businesses."
+  },
+  "hero": {
+    "title": "Premium Web Solutions for UAE Businesses",
+    "subtitle": "Website Design, Development & AI Automation",
+    "description": "Transform your digital presence with cutting-edge web solutions. We build fast, beautiful, and conversion-optimized websites tailored for the UAE market.",
+    "emailPlaceholder": "Enter your email address"
+  },
+  "serviceHero": {
+    "title": "Premium Web Solutions for UAE Businesses",
+    "subtitle": "Website Design, Development & AI Automation — starting at 999 AED",
+    "bullets": {
+      "fastDelivery": "Fast Delivery (7-14 days)",
+      "uaeSupport": "UAE-Based Support",
+      "guarantee": "Money-Back Guarantee"
+    },
+    "primaryCTA": "Get Website @ 999 AED",
+    "secondaryCTA": "Request a Quote",
+    "trustChips": {
+      "rating": "5-Star Rated",
+      "clients": "Trusted by 500+ Clients"
+    },
+    "metricBadge": "Projects Done"
+  },
+  "services": {
+    "title": "Our Core Services",
+    "subtitle": "Complete Digital Solutions for Your Business",
+    "webDev": {
+      "title": "Website Design & Development",
+      "description": "Custom, responsive websites built with modern technologies. Fast, secure, and optimized for conversions."
+    },
+    "seo": {
+      "title": "SEO Services",
+      "description": "Rank higher on Google. Comprehensive SEO strategies to increase your organic traffic and visibility."
+    },
+    "ai": {
+      "title": "AI Automation & Workflows",
+      "description": "Automate your business processes with AI. From chatbots to custom workflow automation."
+    },
+    "landing": {
+      "title": "Landing Pages",
+      "description": "High-converting landing pages designed to capture leads and drive sales."
+    },
+    "ecommerce": {
+      "title": "E-commerce Development",
+      "description": "Complete online store solutions with payment integration and inventory management."
+    },
+    "chatbot": {
+      "title": "AI Chatbots",
+      "description": "24/7 customer support with intelligent AI chatbots that understand and respond naturally."
+    }
+  },
+  "features": {
+    "title": "Why Choose Our Solutions",
+    "subtitle": "Built for Performance and Growth",
+    "ultraFast": {
+      "title": "Ultra-Fast Hosting",
+      "description": "Lightning-fast load times with optimized hosting infrastructure."
+    },
+    "seoFirst": {
+      "title": "SEO-First Development",
+      "description": "Every website built with SEO best practices from the ground up."
+    },
+    "aiPowered": {
+      "title": "AI-Powered Enhancements",
+      "description": "Leverage AI to automate tasks and improve user experience."
+    },
+    "mobileFirst": {
+      "title": "Mobile-First Design",
+      "description": "Perfect display on all devices, from mobile to desktop."
+    },
+    "security": {
+      "title": "Security & Optimization",
+      "description": "Enterprise-grade security with continuous performance optimization."
+    },
+    "multilingual": {
+      "title": "Multilingual Support",
+      "description": "Reach wider audiences with English and Arabic support."
+    },
+    "support": {
+      "title": "24/7 UAE Support",
+      "description": "Dedicated local support team available whenever you need help."
+    }
+  },
+  "whyUs": {
+    "title": "Why Choose Us",
+    "subtitle": "Your Trusted Digital Partner in UAE",
+    "experience": {
+      "title": "Years of Experience",
+      "description": "Proven track record delivering exceptional digital solutions."
+    },
+    "quality": {
+      "title": "Premium Quality",
+      "description": "We never compromise on quality. Every project is built to perfection."
+    },
+    "delivery": {
+      "title": "Fast Delivery",
+      "description": "Get your website live in days, not months. Quick turnaround guaranteed."
+    },
+    "support": {
+      "title": "UAE-Based Support",
+      "description": "Local team that understands your market and speaks your language."
+    },
+    "rating": {
+      "title": "5-Star Rating",
+      "description": "Consistently rated 5 stars by our satisfied clients."
+    },
+    "guarantee": {
+      "title": "Money-Back Guarantee",
+      "description": "100% satisfaction guaranteed or your money back."
+    }
+  },
+  "pricing": {
+    "title": "Transparent Pricing",
+    "subtitle": "Choose the Perfect Plan for Your Business",
+    "starter": {
+      "name": "Starter",
+      "price": "999 AED",
+      "popular": "Most Popular",
+      "features": [
+        "5-Page Website",
+        "Mobile Responsive Design",
+        "Basic SEO Setup",
+        "Contact Form Integration",
+        "Fast Delivery (7 Days)",
+        "1 Month Free Hosting",
+        "SSL Certificate",
+        "Basic Support"
+      ]
+    },
+    "business": {
+      "name": "Business",
+      "price": "1,999 AED",
+      "features": [
+        "10-Page Website",
+        "Advanced Design",
+        "Full SEO Optimization",
+        "CMS Integration",
+        "WhatsApp Integration",
+        "3 Months Free Hosting",
+        "Google Analytics Setup",
+        "Priority Support"
+      ]
+    },
+    "premium": {
+      "name": "Premium",
+      "price": "2,999 AED",
+      "features": [
+        "Unlimited Pages",
+        "E-commerce Functionality",
+        "AI Chatbot Integration",
+        "Advanced SEO & Marketing",
+        "Custom Automation",
+        "6 Months Free Hosting",
+        "Payment Gateway Integration",
+        "Dedicated Account Manager"
+      ]
+    }
+  },
+  "stats": {
+    "clients": "Happy Clients",
+    "projects": "Projects Completed",
+    "satisfaction": "Satisfaction Rate",
+    "experience": "Years Experience"
+  },
+  "testimonials": {
+    "title": "What Our Clients Say",
+    "subtitle": "Trusted by Businesses Across UAE",
+    "testimonial1": {
+      "text": "Outstanding service! They delivered a beautiful website that perfectly represents our brand. The team was professional and responsive throughout.",
+      "author": "Ahmed Al-Mansoori",
+      "position": "CEO, Dubai Trading Co."
+    },
+    "testimonial2": {
+      "text": "Best investment we made for our business. The website has significantly increased our online inquiries and sales.",
+      "author": "Sarah Thompson",
+      "position": "Founder, Beauty Plus UAE"
+    },
+    "testimonial3": {
+      "text": "Incredible value for money! The 999 AED package exceeded our expectations. Highly recommend to any startup.",
+      "author": "Mohammed Al-Rashid",
+      "position": "Owner, Tech Solutions"
+    }
+  },
+  "blog": {
+    "title": "Latest Insights",
+    "subtitle": "Stay Updated with Digital Trends",
+    "readTime": "min read",
+    "category": "Category",
+    "author": "Author",
+    "publishedOn": "Published on",
+    "nextPost": "Next Post",
+    "prevPost": "Previous Post"
+  },
+  "contact": {
+    "title": "Get in Touch",
+    "subtitle": "Let's Build Something Amazing Together",
+    "name": "Full Name",
+    "email": "Email Address",
+    "phone": "Phone Number",
+    "message": "Your Message",
+    "namePlaceholder": "John Doe",
+    "emailPlaceholder": "john@example.com",
+    "phonePlaceholder": "+971 50 123 4567",
+    "messagePlaceholder": "Tell us about your project..."
+  },
+  "footer": {
+    "tagline": "Your Digital Success Partner in UAE",
+    "quickLinks": "Quick Links",
+    "services": "Services",
+    "contact": "Contact Us",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address",
+    "addressText": "Dubai, United Arab Emirates",
+    "phoneText": "+971 50 123 4567",
+    "emailText": "info@ready2up.ae",
+    "followUs": "Follow Us",
+    "rights": "All rights reserved.",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "subtitle": "Got Questions? We Have Answers"
+  },
+  "projects": {
+    "title": "Featured Projects",
+    "subtitle": "Our Recent Work",
+    "viewCase": "View Case Study"
+  }
+}
